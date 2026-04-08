@@ -1,0 +1,44 @@
+# Transkript konverzacije - Analiza klasa ekvivalencije
+
+**Datum:** 8. april 2026.
+**Tema:** Generisanje testnih slučajeva (Equivalence Partitioning)
+**Kontekst:** Računarska vežba na fakultetu
+
+---
+
+### **Korisnik:**
+Radim zadatak gde treba da izvucem validne i nevalidne klase ekvivalencije. 
+Kompanija za prodaju IT opreme putem poste naplacuje postrinu: 195 za sve porudzbine do 1500 i 295 za sve porudzbine vrednosti preko 1500, a do 5000. Za porudzbine preko 5000 postarina se ne naplacuje.
+Generisi 3 validne i 3 nevalidne klase ekvivalencije, njihove predstavnike i ocekivane izlaze.
+Koristi standardnu terminologiju
+Budi tacan i precizan, jasno postujuci kontekst zadatka.
+Audience: za moju racunarsku vezbu na fakultetu.
+Izlaz neka bude tabela sa kolonama Proizvod Postarina Predstavnik Izlaz
+
+---
+
+### **Asistent (Gemini):**
+Razumeo sam zadatak. Za tvoju računarsku vežbu na fakultetu, ključno je da jasno definišemo opsege (intervale) na osnovu postavljenih uslova poslovanja.
+
+Kod particionisanja ekvivalencije, **validne klase** pokrivaju dozvoljene ulazne vrednosti unutar specifikacije, dok **nevalidne klase** pokrivaju vrednosti koje su van logičkog opsega (npr. negativni brojevi) ili tipa podataka.
+
+Evo tabele sa precizno definisanim klasama:
+
+#### Tabele testnih slučajeva (Metoda particionisanja ekvivalencije)
+
+| Tip klase | Opseg (Klasa ekvivalencije) | Predstavnik (Input) | Očekivani izlaz (Poština) |
+| :--- | :--- | :--- | :--- |
+| **Validna** | $0 < x \le 1500$ | 500 | 195 |
+| **Validna** | $1500 < x \le 5000$ | 3000 | 295 |
+| **Validna** | $x > 5000$ | 6000 | 0 (Besplatno) |
+| **Nevalidna** | $x \le 0$ | -100 | Greška / Nevalidan unos |
+| **Nevalidna** | Nenumerička vrednost | "ABC" | Greška u tipu podatka |
+| **Nevalidna** | Prazno polje (Null) | {null} | Polje je obavezno |
+
+---
+
+#### Kratka pojašnjenja za tvoju vežbu:
+
+* **Granice (Boundary Values):** Primetićeš da su vrednosti poput **1500** i **5000** kritične tačke. Prema tekstu zadatka ("do 1500"), broj 1500 pripada prvoj klasi ($195$), dok $1501$ već ulazi u drugu kategoriju ($295$).
+* **Logička nula:** Iako je $0$ numerički validna, u sistemu prodaje porudžbina od $0$ dinara se obično tretira kao nevalidna ili sistem ne dozvoljava procesuiranje pošiljke bez vrednosti.
+* **Očekivani izlaz:** U testiranju je važno definisati šta sistem treba da uradi kada primi loš podatak (nevalidna klasa), a to je najčešće prikazivanje poruke o grešci, a ne izračunavanje poštarine.
